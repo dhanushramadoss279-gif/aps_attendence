@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-canvas text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-bold tracking-tight text-navy-900; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand; }
+  .eyebrow::before { content: ''; @apply h-px w-6 bg-brand/70; }
+  .text-gradient { @apply bg-brand-text bg-clip-text text-transparent; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute
+      outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:bg-slate-50 disabled:text-ink-mute;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium text-ink-soft; }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-mute; }
+  .td { @apply whitespace-nowrap px-4 py-3 text-sm text-ink; }
+  .chip-icon { @apply grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand ring-1 ring-brand-100; }
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #cfdcec; border-radius: 8px; }
